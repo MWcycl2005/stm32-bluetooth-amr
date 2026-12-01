@@ -1,0 +1,9 @@
+Build/
+Listings/
+Logs/
+DebugConfig/
+*.uvguix.*
+*.bak
+__pycache__/
+.venv/
+/block2/Tests/test_results.json

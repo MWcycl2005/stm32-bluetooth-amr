@@ -1,0 +1,2 @@
+* text=auto eol=lf
+block2/Drivers/** -text !eol
