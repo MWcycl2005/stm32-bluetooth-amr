@@ -1,2 +1,3 @@
 * text=auto eol=lf
 block2/Drivers/** -text !eol
+block3/Drivers/STM32F4xx_HAL_Driver/** -text !eol

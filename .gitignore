@@ -7,3 +7,5 @@ DebugConfig/
 __pycache__/
 .venv/
 /block2/Tests/test_results.json
+/block3/Build_*/
+/block3/*.log
