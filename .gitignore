@@ -9,3 +9,5 @@ __pycache__/
 /block2/Tests/test_results.json
 /block3/Build_*/
 /block3/*.log
+/block4/**/Build_*/
+/block4/**/*.log
