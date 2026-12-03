@@ -1,4 +1,4 @@
-# Block 3 Coding Day
+# Block 3 · 雷达、IMU 与蓝牙遥测
 
 This stage adds C1 lidar scans, MPU6500 relative heading and HC-04 Bluetooth
 telemetry. The Python viewer shows scan points and heading together.
