@@ -7,11 +7,11 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "block3"))
+sys.path.insert(0, str(ROOT / "block3-sensor-telemetry"))
 from viewer import Receiver, SIZE
 
 
-REPLAY = ROOT / "block4" / "Part2" / "replay" / "bluetooth.bin"
+REPLAY = ROOT / "block4-rtos-navigation" / "Part2" / "replay" / "bluetooth.bin"
 FRAME_SECONDS = 0.05
 FRESH_SECONDS = 1.0
 CONE_HALF_ANGLE = 18.0

@@ -14,7 +14,7 @@ import serial
 
 
 PART2_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(PART2_DIR.parents[1] / "block3"))
+sys.path.insert(0, str(PART2_DIR.parents[1] / "block3-sensor-telemetry"))
 from viewer import Receiver, SIZE
 
 

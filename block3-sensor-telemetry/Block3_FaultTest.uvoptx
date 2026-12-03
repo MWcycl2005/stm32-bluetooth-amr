@@ -176,7 +176,7 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\block2\Core\Src\startup_stm32f446xx.s</PathWithFileName>
+      <PathWithFileName>..\block2-motor-control\Core\Src\startup_stm32f446xx.s</PathWithFileName>
       <FilenameWithoutPath>startup_stm32f446xx.s</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
@@ -188,7 +188,7 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\block2\Core\Src\system_stm32f4xx.c</PathWithFileName>
+      <PathWithFileName>..\block2-motor-control\Core\Src\system_stm32f4xx.c</PathWithFileName>
       <FilenameWithoutPath>system_stm32f4xx.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>

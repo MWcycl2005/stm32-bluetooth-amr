@@ -7,8 +7,8 @@
 先用原 Block 4 固件静止采样。让车保持 `REAL DISARMED`，关闭占用蓝牙串口的运行台。在空旷位置依次把同一块挡板放到车头正前方和左侧，两次与雷达保持大致相同且已量过的距离，板面朝雷达且覆盖扫描高度。比较摆放前后的数据，用 `marker_candidate` 辅助核对车头的雷达角度与角度增大的方向。同一距离可能有多个回波，应结合挡板移动前后的变化。记录车宽、雷达相对车轴的位置、最窄通道与实际墙面回波，供正式版确定停车距离与能否转弯。
 
 ```powershell
-python maze/scan_check.py --replay
-python maze/scan_check.py --port COM14 --seconds 8 --front-angle 2 --marker-mm 200
+python lidar-calibration/scan_check.py --replay
+python lidar-calibration/scan_check.py --port COM14 --seconds 8 --front-angle 2 --marker-mm 200
 ```
 
 命令中的 2° 是本车车头的实测角度，200 mm 是示例挡板距离。若另一辆车的雷达角度逆时针增加，可加 `--counterclockwise`。每行的 `front`、`left`、`right` 是对应方向窄扇区中最近的观测，方括号内是参与统计的扇区数。问号表示最近一秒内没有测量。蓝牙接收的是稀疏点，用于静止标定与显示。

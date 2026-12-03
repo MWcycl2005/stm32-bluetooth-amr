@@ -23,7 +23,7 @@ NUCLEO-F446RE 读取旋钮输入，通过 20 kHz 标称 PWM 调节单侧电机�
 3. 用真实开发板调试时选择板载 ST-LINK，并在 Flash Download 中核对 **STM32F4xx 512 kB Flash** 算法。算法随 Keil 设备包安装。
 4. 在 Keil 的 Watch 窗口添加 `g_monitor`，可以查看 ADC、PWM、编码器计数和故障状态。也可用 84 MHz 内核时钟及 ITM Port 0 打开 SWV 输出。
 
-也可以在 `block2` 目录下完成两套目标的构建和软件测试。把示例中的路径改成实际安装位置。
+也可以在 `block2-motor-control` 目录下完成两套目标的构建和软件测试。把示例中的路径改成实际安装位置。
 
 ```powershell
 pwsh -File tools/build.ps1 -All -Keil 'C:\Keil_v5\UV4\UV4.exe'

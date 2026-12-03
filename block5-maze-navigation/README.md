@@ -22,7 +22,7 @@ Keil 编译和电脑端模拟均已通过。实车已完成雷达朝向与安装
 
 | 参数 | 现场依据 |
 | --- | --- |
-| `front_angle_q6`、`clockwise` | 已用[静止雷达检查](../maze/README.md)确认，角度按度数乘 64 存储。若雷达重新安装，复测这两项。 |
+| `front_angle_q6`、`clockwise` | 已用[静止雷达检查](../lidar-calibration/README.md)确认，角度按度数乘 64 存储。若雷达重新安装，复测这两项。 |
 | `lidar_right_mm`、`lidar_forward_mm` | 从两轮轴线中点到雷达中心，现场值暂用横向 0 mm、向前 20 mm。 |
 | `half_width_mm`、`turn_mm` | 车宽的一半加侧向余量，以及从转动中心到最远车身点的距离加余量。 |
 | `stop_mm` | 从两轮轴线中点量起，覆盖车头突出长度、低速实测停车距离与余量。 |
@@ -37,7 +37,7 @@ Keil 编译和电脑端模拟均已通过。实车已完成雷达朝向与安装
 
 ## 电脑端验证
 
-在 `block5` 目录使用支持 C11 的 GCC 运行模拟验证。
+在 `block5-maze-navigation` 目录使用支持 C11 的 GCC 运行模拟验证。
 
 ```powershell
 New-Item -ItemType Directory -Force Build | Out-Null

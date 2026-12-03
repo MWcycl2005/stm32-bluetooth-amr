@@ -4,7 +4,7 @@
   <Header>### uVision Project, (C) Keil Software</Header>
   <Targets>
     <Target>
-      <TargetName>Block5_Maze_F446RE</TargetName>
+      <TargetName>Block4_RTOS_Drive_F446RE</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
       <pArmCC>5060960::V5.06 update 7 (build 960)::.\ARMCC</pArmCC>
@@ -46,8 +46,8 @@
             <NotGenerated>0</NotGenerated>
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
-          <OutputDirectory>.\Build\</OutputDirectory>
-          <OutputName>Block5_Maze</OutputName>
+          <OutputDirectory>.\Build_Drive\</OutputDirectory>
+          <OutputName>Block4_RTOS_Drive</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
@@ -335,9 +335,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls>--c99 --diag_warning=167</MiscControls>
-              <Define>STM32F446xx,USE_HAL_DRIVER,BLOCK4_RTOS_HEAP_BYTES=12288,BLOCK4_REAL_DRIVE,BLOCK5_MAZE</Define>
+              <Define>STM32F446xx,USE_HAL_DRIVER,BLOCK4_RTOS_HEAP_BYTES=12288,BLOCK4_REAL_DRIVE</Define>
               <Undefine />
-              <IncludePath>.;..\block2\Drivers\CMSIS\Core\Include;..\block2\Drivers\CMSIS\Device\Include;..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\include;..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\portable\RVDS\ARM_CM4F;..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\CMSIS\RTOS2\FreeRTOS\Include;..\block4\ThirdParty\CMSIS-RTOS2-5.8.0;..\block4\Part1;..\block3;..\block3\Drivers\hal_config;..\block2\Drivers\STM32F4xx_HAL_Driver\Inc;..\block4\Part2</IncludePath>
+              <IncludePath>.;..\..\block2-motor-control\Drivers\CMSIS\Core\Include;..\..\block2-motor-control\Drivers\CMSIS\Device\Include;..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\include;..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\portable\RVDS\ARM_CM4F;..\ThirdParty\CMSIS-FreeRTOS-10.4.6\CMSIS\RTOS2\FreeRTOS\Include;..\ThirdParty\CMSIS-RTOS2-5.8.0;..\Part1;..\..\block3-sensor-telemetry;..\..\block3-sensor-telemetry\Drivers\hal_config;..\..\block2-motor-control\Drivers\STM32F4xx_HAL_Driver\Inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -368,7 +368,7 @@
             <TextAddressRange>0x08000000</TextAddressRange>
             <DataAddressRange>0x20000000</DataAddressRange>
             <pXoBase />
-            <ScatterFile>..\block2\MDK-ARM\memory.sct</ScatterFile>
+            <ScatterFile>..\..\block2-motor-control\MDK-ARM\memory.sct</ScatterFile>
             <IncludeLibs />
             <IncludeLibsPath />
             <Misc>--entry Reset_Handler --map --symbols</Misc>
@@ -384,22 +384,22 @@
             <File>
               <FileName>startup_stm32f446xx.s</FileName>
               <FileType>2</FileType>
-              <FilePath>..\block2\Core\Src\startup_stm32f446xx.s</FilePath>
+              <FilePath>..\..\block2-motor-control\Core\Src\startup_stm32f446xx.s</FilePath>
             </File>
             <File>
               <FileName>system_stm32f4xx.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Core\Src\system_stm32f4xx.c</FilePath>
+              <FilePath>..\..\block2-motor-control\Core\Src\system_stm32f4xx.c</FilePath>
             </File>
             <File>
               <FileName>drive_control.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\Part2\drive_control.c</FilePath>
+              <FilePath>drive_control.c</FilePath>
             </File>
             <File>
               <FileName>drive_hardware.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\Part2\drive_hardware.c</FilePath>
+              <FilePath>drive_hardware.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -409,42 +409,42 @@
             <File>
               <FileName>rtos_sensors.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\Part2\rtos_sensors.c</FilePath>
+              <FilePath>rtos_sensors.c</FilePath>
             </File>
             <File>
               <FileName>early_reset.s</FileName>
               <FileType>2</FileType>
-              <FilePath>..\block4\early_reset.s</FilePath>
+              <FilePath>..\early_reset.s</FilePath>
             </File>
             <File>
               <FileName>motor_startup.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\motor_startup.c</FilePath>
+              <FilePath>..\motor_startup.c</FilePath>
             </File>
             <File>
               <FileName>serial_sensors.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\Part2\serial_sensors.c</FilePath>
+              <FilePath>serial_sensors.c</FilePath>
             </File>
             <File>
               <FileName>sensor_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\Part2\sensor_i2c.c</FilePath>
+              <FilePath>sensor_i2c.c</FilePath>
             </File>
             <File>
               <FileName>navigation.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\Part2\navigation.c</FilePath>
+              <FilePath>navigation.c</FilePath>
             </File>
             <File>
-              <FileName>maze_tasks.c</FileName>
+              <FileName>navigation_tasks.c</FileName>
               <FileType>1</FileType>
-              <FilePath>maze_tasks.c</FilePath>
+              <FilePath>navigation_tasks.c</FilePath>
             </File>
             <File>
               <FileName>nav_display.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\Part2\nav_display.c</FilePath>
+              <FilePath>nav_display.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -454,37 +454,37 @@
             <File>
               <FileName>tasks.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\tasks.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\tasks.c</FilePath>
             </File>
             <File>
               <FileName>queue.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\queue.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\queue.c</FilePath>
             </File>
             <File>
               <FileName>list.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\list.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\list.c</FilePath>
             </File>
             <File>
               <FileName>timers.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\timers.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\timers.c</FilePath>
             </File>
             <File>
               <FileName>event_groups.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\event_groups.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\event_groups.c</FilePath>
             </File>
             <File>
               <FileName>heap_4.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\portable\MemMang\heap_4.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\portable\MemMang\heap_4.c</FilePath>
             </File>
             <File>
               <FileName>port.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\portable\RVDS\ARM_CM4F\port.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\Source\portable\RVDS\ARM_CM4F\port.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -494,12 +494,12 @@
             <File>
               <FileName>cmsis_os2.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\CMSIS\RTOS2\FreeRTOS\Source\cmsis_os2.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\CMSIS\RTOS2\FreeRTOS\Source\cmsis_os2.c</FilePath>
             </File>
             <File>
               <FileName>os_systick.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block4\ThirdParty\CMSIS-FreeRTOS-10.4.6\CMSIS\RTOS2\FreeRTOS\Source\os_systick.c</FilePath>
+              <FilePath>..\ThirdParty\CMSIS-FreeRTOS-10.4.6\CMSIS\RTOS2\FreeRTOS\Source\os_systick.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -509,17 +509,17 @@
             <File>
               <FileName>lidar_scan.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block3\lidar_scan.c</FilePath>
+              <FilePath>..\..\block3-sensor-telemetry\lidar_scan.c</FilePath>
             </File>
             <File>
               <FileName>imu_heading.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block3\imu_heading.c</FilePath>
+              <FilePath>..\..\block3-sensor-telemetry\imu_heading.c</FilePath>
             </File>
             <File>
               <FileName>telemetry_frame.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block3\telemetry_frame.c</FilePath>
+              <FilePath>..\..\block3-sensor-telemetry\telemetry_frame.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -529,62 +529,42 @@
             <File>
               <FileName>stm32f4xx_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c</FilePath>
+              <FilePath>..\..\block2-motor-control\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_hal_cortex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c</FilePath>
+              <FilePath>..\..\block2-motor-control\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_hal_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c</FilePath>
+              <FilePath>..\..\block2-motor-control\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_hal_rcc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c</FilePath>
+              <FilePath>..\..\block2-motor-control\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_hal_rcc_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c</FilePath>
+              <FilePath>..\..\block2-motor-control\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_hal_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c</FilePath>
+              <FilePath>..\..\block2-motor-control\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_hal_uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block3\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c</FilePath>
+              <FilePath>..\..\block3-sensor-telemetry\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_hal_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block3\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Maze exploration</GroupName>
-          <Files>
-            <File>
-              <FileName>maze.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>maze.c</FilePath>
-            </File>
-            <File>
-              <FileName>maze_config.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>maze_config.c</FilePath>
-            </File>
-            <File>
-              <FileName>maze_scan.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>maze_scan.c</FilePath>
+              <FilePath>..\..\block3-sensor-telemetry\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_i2c.c</FilePath>
             </File>
           </Files>
         </Group>

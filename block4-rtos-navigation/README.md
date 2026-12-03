@@ -12,7 +12,7 @@
 
 用 Keil MDK 和 Arm Compiler 5.06 update 7 打开工程并执行 Rebuild。三套工程共用仓库内的 Block 2 启动文件和 CMSIS，Part 2 重用 Block 3 的雷达解析、IMU 和遥测模块。烧录使用板载 ST-LINK 和 Keil 设备包中的 STM32F4xx 512 kB Flash 算法。
 
-运行台需要带 Tkinter 的 Python。进入 `block4` 后可以先看回放。
+运行台需要带 Tkinter 的 Python。进入 `block4-rtos-navigation` 后可以先看回放。
 
 ```powershell
 python -m pip install -r requirements.txt

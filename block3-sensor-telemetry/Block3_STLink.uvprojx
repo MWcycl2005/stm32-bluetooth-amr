@@ -339,7 +339,7 @@
               <MiscControls>--c99 --diag_warning=167</MiscControls>
               <Define>STM32F446xx</Define>
               <Undefine></Undefine>
-              <IncludePath>..\block2\Drivers\CMSIS\Core\Include;..\block2\Drivers\CMSIS\Device\Include</IncludePath>
+              <IncludePath>..\block2-motor-control\Drivers\CMSIS\Core\Include;..\block2-motor-control\Drivers\CMSIS\Device\Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -370,7 +370,7 @@
             <TextAddressRange>0x08000000</TextAddressRange>
             <DataAddressRange>0x20000000</DataAddressRange>
             <pXoBase></pXoBase>
-            <ScatterFile>..\block2\MDK-ARM\memory.sct</ScatterFile>
+            <ScatterFile>..\block2-motor-control\MDK-ARM\memory.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
             <Misc>--entry Reset_Handler --map --symbols</Misc>
@@ -386,12 +386,12 @@
             <File>
               <FileName>startup_stm32f446xx.s</FileName>
               <FileType>2</FileType>
-              <FilePath>..\block2\Core\Src\startup_stm32f446xx.s</FilePath>
+              <FilePath>..\block2-motor-control\Core\Src\startup_stm32f446xx.s</FilePath>
             </File>
             <File>
               <FileName>system_stm32f4xx.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Core\Src\system_stm32f4xx.c</FilePath>
+              <FilePath>..\block2-motor-control\Core\Src\system_stm32f4xx.c</FilePath>
             </File>
             <File>
               <FileName>vcp_smoke.c</FileName>
@@ -755,7 +755,7 @@
               <MiscControls>--c99 --diag_warning=167</MiscControls>
               <Define>STM32F446xx,BLOCK3_C1</Define>
               <Undefine></Undefine>
-              <IncludePath>..\block2\Drivers\CMSIS\Core\Include;..\block2\Drivers\CMSIS\Device\Include</IncludePath>
+              <IncludePath>..\block2-motor-control\Drivers\CMSIS\Core\Include;..\block2-motor-control\Drivers\CMSIS\Device\Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -786,7 +786,7 @@
             <TextAddressRange>0x08000000</TextAddressRange>
             <DataAddressRange>0x20000000</DataAddressRange>
             <pXoBase></pXoBase>
-            <ScatterFile>..\block2\MDK-ARM\memory.sct</ScatterFile>
+            <ScatterFile>..\block2-motor-control\MDK-ARM\memory.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
             <Misc>--entry Reset_Handler --map --symbols</Misc>
@@ -802,12 +802,12 @@
             <File>
               <FileName>startup_stm32f446xx.s</FileName>
               <FileType>2</FileType>
-              <FilePath>..\block2\Core\Src\startup_stm32f446xx.s</FilePath>
+              <FilePath>..\block2-motor-control\Core\Src\startup_stm32f446xx.s</FilePath>
             </File>
             <File>
               <FileName>system_stm32f4xx.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Core\Src\system_stm32f4xx.c</FilePath>
+              <FilePath>..\block2-motor-control\Core\Src\system_stm32f4xx.c</FilePath>
             </File>
             <File>
               <FileName>vcp_smoke.c</FileName>
@@ -1171,7 +1171,7 @@
               <MiscControls>--c99 --diag_warning=167</MiscControls>
               <Define>STM32F446xx,BLOCK3_C1,BLOCK3_INTEGRATED</Define>
               <Undefine></Undefine>
-              <IncludePath>..\block2\Drivers\CMSIS\Core\Include;..\block2\Drivers\CMSIS\Device\Include</IncludePath>
+              <IncludePath>..\block2-motor-control\Drivers\CMSIS\Core\Include;..\block2-motor-control\Drivers\CMSIS\Device\Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1202,7 +1202,7 @@
             <TextAddressRange>0x08000000</TextAddressRange>
             <DataAddressRange>0x20000000</DataAddressRange>
             <pXoBase></pXoBase>
-            <ScatterFile>..\block2\MDK-ARM\memory.sct</ScatterFile>
+            <ScatterFile>..\block2-motor-control\MDK-ARM\memory.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
             <Misc>--entry Reset_Handler --map --symbols</Misc>
@@ -1218,12 +1218,12 @@
             <File>
               <FileName>startup_stm32f446xx.s</FileName>
               <FileType>2</FileType>
-              <FilePath>..\block2\Core\Src\startup_stm32f446xx.s</FilePath>
+              <FilePath>..\block2-motor-control\Core\Src\startup_stm32f446xx.s</FilePath>
             </File>
             <File>
               <FileName>system_stm32f4xx.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\block2\Core\Src\system_stm32f4xx.c</FilePath>
+              <FilePath>..\block2-motor-control\Core\Src\system_stm32f4xx.c</FilePath>
             </File>
             <File>
               <FileName>vcp_smoke.c</FileName>

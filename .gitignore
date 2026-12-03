@@ -6,8 +6,8 @@ DebugConfig/
 *.bak
 __pycache__/
 .venv/
-/block2/Tests/test_results.json
-/block3/Build_*/
-/block3/*.log
-/block4/**/Build_*/
-/block4/**/*.log
+/block2-motor-control/Tests/test_results.json
+/block3-sensor-telemetry/Build_*/
+/block3-sensor-telemetry/*.log
+/block4-rtos-navigation/**/Build_*/
+/block4-rtos-navigation/**/*.log

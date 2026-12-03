@@ -5,7 +5,7 @@ import copy
 import sys
 
 root = Path(__file__).resolve().parent
-base = root.parent / "block2" / "MDK-ARM" / "Block2_F446RE.uvprojx"
+base = root.parent / "block2-motor-control" / "MDK-ARM" / "Block2_F446RE.uvprojx"
 tree = ET.parse(base)
 targets = tree.find("Targets")
 target = targets[0]

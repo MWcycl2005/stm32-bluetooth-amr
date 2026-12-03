@@ -10,7 +10,7 @@ Open [Block3_HAL.uvprojx](Block3_HAL.uvprojx) in Keil, select
 register-level integrated, VCP and C1 targets are in `Block3_STLink.uvprojx`.
 
 The build uses Arm Compiler 5.06 update 7 and reuses startup, CMSIS and
-shared HAL code from [Block 2](../block2/README.md). Block 3 adds the
+shared HAL code from [Block 2](../block2-motor-control/README.md). Block 3 adds the
 STM32F4 HAL v1.7.13 UART and I²C sources. The local `Drivers/hal_config` enables UART,
 I2C, DMA and timer support. C1 uses `HAL_UART_Receive_DMA` and its half/full
 completion callbacks. TIM5 uses `HAL_TIM_PeriodElapsedCallback` to schedule IMU
@@ -47,7 +47,7 @@ signed centidegree heading, flags and count, five slots of angle Q6 and
 distance Q2, and a little-endian CRC-16/CCITT-FALSE. Each 50 ms transmission
 reports up to five fresh points from a rotating 36-sector cache. At 20 frames/s
 the target is 600 B/s, or 62.5% of 9600 baud at 8N1. The display is a sampled
-scan, with about 100 transmitted points/s maximum. From `block3`, run
+scan, with about 100 transmitted points/s maximum. From `block3-sensor-telemetry`, run
 `python -m pip install -r requirements.txt` and `python viewer.py COM14`.
 Replace COM14 with your paired Bluetooth COM port if it differs. Use
 `--stats-only` for counters without plots.
@@ -96,4 +96,4 @@ The Keil projects are included. If you need to regenerate one, run
 Use `python create_smoke_project.py` for the earlier register-level targets.
 
 The additional STM32F4 HAL sources carry [ST's license](Drivers/STM32F4xx_HAL_Driver/LICENSE.md).
-The reused driver and CMSIS notices are in [Block 2](../block2/README.md#第三方依赖).
+The reused driver and CMSIS notices are in [Block 2](../block2-motor-control/README.md#第三方依赖).
