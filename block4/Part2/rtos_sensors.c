@@ -12,6 +12,9 @@
 #include "task.h"
 #include <stdio.h>
 #include <string.h>
+#ifdef BLOCK5_MAZE
+#include "maze_runtime.h"
+#endif
 
 enum {
     CORE_HZ = 16000000,
@@ -200,6 +203,9 @@ static void lidar_point(const LidarPoint *point, void *context)
     staging_sectors[index].point.angle_q6 = point->angle_q6;
     staging_sectors[index].point.distance_q2 = point->distance_q2;
     staging_sectors[index].tick = *(uint32_t *)context;
+#ifdef BLOCK5_MAZE
+    maze_scan_point(point, *(uint32_t *)context);
+#endif
 }
 
 static void publish_sectors(void)
@@ -207,10 +213,16 @@ static void publish_sectors(void)
     configASSERT(osMutexAcquire(telemetry_lock, osWaitForever) == osOK);
     memcpy(sectors, staging_sectors, sizeof sectors);
     configASSERT(osMutexRelease(telemetry_lock) == osOK);
+#ifdef BLOCK5_MAZE
+    maze_scan_publish();
+#endif
 }
 
 static void clear_sectors(void)
 {
+#ifdef BLOCK5_MAZE
+    maze_scan_clear();
+#endif
     memset(staging_sectors, 0, sizeof staging_sectors);
     publish_sectors();
 }
@@ -373,6 +385,10 @@ static void report_task(void *argument)
                  (unsigned long)osThreadGetStackSpace(vcp_thread));
         vcp_write(line);
 #endif
+#ifdef BLOCK5_MAZE
+        maze_status_line(line, sizeof line);
+        vcp_write(line);
+#else
         NavTrackingStatus tracking;
         navigation_tracking_status(&tracking);
 #ifndef BLOCK4_REAL_DRIVE
@@ -402,6 +418,7 @@ static void report_task(void *argument)
                  (unsigned long)tracking.max_gap_ms);
 #endif
         vcp_write(line);
+#endif
 #ifndef BLOCK4_REAL_DRIVE
         snprintf(line, sizeof line, "NAV_RX accepted=%lu invalid=%lu rx_faults=%lu cmd_drops=%lu\r\n",
                  (unsigned long)nav_accepted, (unsigned long)nav_rejected,
@@ -448,7 +465,9 @@ int main(void)
     SystemCoreClockUpdate();
     configASSERT(SystemCoreClock == CORE_HZ);
     vcp_init();
-#ifdef BLOCK4_REAL_DRIVE
+#if defined(BLOCK5_MAZE)
+    vcp_write("\r\nBLOCK5 LIDAR MAZE\r\n");
+#elif defined(BLOCK4_REAL_DRIVE)
     vcp_write("\r\nBLOCK4 REAL\r\n");
 #else
     vcp_write("\r\nBLOCK4 PART2 SENSOR RTOS - MOTORS DISABLED\r\n");

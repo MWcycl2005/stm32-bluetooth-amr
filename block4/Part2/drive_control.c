@@ -89,6 +89,27 @@ static int16_t wheel_duty(WheelSpeedControl *wheel, float command, float measure
     return (int16_t)(sign * clamp(duty, DRIVE_MAX_DUTY_PERMILLE));
 }
 
+#ifdef BLOCK5_MAZE
+static DriveDuty drive_wheels(DriveControl *control, float left, float right,
+                              int32_t e1, int32_t e2, uint32_t elapsed_ms)
+{
+    float milliseconds = elapsed_ms ? (float)elapsed_ms : 10.0f;
+    float left_rate = e2 * (1000000.0f * BLOCK4_E2_FORWARD_SIGN / BLOCK4_E2_COUNTS_PER_M) / milliseconds;
+    float right_rate = e1 * (1000000.0f * BLOCK4_E1_FORWARD_SIGN / BLOCK4_E1_COUNTS_PER_M) / milliseconds;
+    return (DriveDuty){wheel_duty(&control->left, left, left_rate),
+                       wheel_duty(&control->right, right, right_rate)};
+}
+
+DriveDuty drive_rotate(DriveControl *control, float error, int32_t e1, int32_t e2,
+                       uint32_t elapsed_ms)
+{
+    float turn = clamp(125.0f * error, 150.0f);
+    if (turn > 0.0f && turn < 35.0f) turn = 35.0f;
+    if (turn < 0.0f && turn > -35.0f) turn = -35.0f;
+    return drive_wheels(control, -turn, turn, e1, e2, elapsed_ms);
+}
+#endif
+
 DriveDuty drive_follow(DriveControl *control, const DrivePose *pose, NavPoint point, bool cruise,
                        int32_t e1, int32_t e2, uint32_t elapsed_ms)
 {
@@ -107,9 +128,13 @@ DriveDuty drive_follow(DriveControl *control, const DrivePose *pose, NavPoint po
     } else {
         control->distance = (DrivePid){0};
     }
+#ifdef BLOCK5_MAZE
+    return drive_wheels(control, forward - turn, forward + turn, e1, e2, elapsed_ms);
+#else
     float milliseconds = elapsed_ms ? (float)elapsed_ms : 10.0f;
     float left_rate = e2 * (1000000.0f * BLOCK4_E2_FORWARD_SIGN / BLOCK4_E2_COUNTS_PER_M) / milliseconds;
     float right_rate = e1 * (1000000.0f * BLOCK4_E1_FORWARD_SIGN / BLOCK4_E1_COUNTS_PER_M) / milliseconds;
     return (DriveDuty){ wheel_duty(&control->left, forward - turn, left_rate),
                         wheel_duty(&control->right, forward + turn, right_rate) };
+#endif
 }

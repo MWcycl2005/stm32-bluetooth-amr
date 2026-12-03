@@ -2,6 +2,9 @@
 #include "sensor_i2c.h"
 #include <stdio.h>
 #include <string.h>
+#ifdef BLOCK5_MAZE
+#include "maze_runtime.h"
+#endif
 
 enum {
     OLED_ADDRESS = 0x3C, OLED_WIDTH = 128, OLED_PAGES = 8,
@@ -11,6 +14,7 @@ enum {
 };
 
 /* Five column glyphs from the Block 2 layout, extended for navigation labels. */
+#ifndef BLOCK5_MAZE
 static const uint8_t digit_font[10][GLYPH_WIDTH] = {
     {0x3E,0x51,0x49,0x45,0x3E}, {0x00,0x42,0x7F,0x40,0x00},
     {0x42,0x61,0x49,0x49,0x46}, {0x21,0x41,0x45,0x4B,0x31},
@@ -18,6 +22,7 @@ static const uint8_t digit_font[10][GLYPH_WIDTH] = {
     {0x3C,0x4A,0x49,0x49,0x30}, {0x01,0x71,0x09,0x05,0x03},
     {0x36,0x49,0x49,0x49,0x36}, {0x06,0x49,0x49,0x29,0x1E}
 };
+#endif
 static const uint8_t letter_font[26][GLYPH_WIDTH] = {
     {0x7E,0x11,0x11,0x11,0x7E}, {0x7F,0x49,0x49,0x49,0x36}, /* A B */
     {0x3E,0x41,0x41,0x41,0x22}, {0x7F,0x41,0x41,0x22,0x1C},
@@ -42,6 +47,12 @@ static volatile NavDisplayStatus stats;
 static const uint8_t *glyph(char letter)
 {
     static const uint8_t blank[5] = {0};
+#ifdef BLOCK5_MAZE
+    static const uint8_t five[5] = {0x27,0x45,0x45,0x45,0x39};
+    if (letter == '5') return five;
+    if (letter >= 'A' && letter <= 'Z') return letter_font[letter - 'A'];
+    return blank;
+#else
     static const uint8_t colon[5] = {0,0x36,0x36,0,0};
     static const uint8_t comma[5] = {0,0x50,0x30,0,0};
     static const uint8_t dot[5] = {0,0x60,0x60,0,0};
@@ -59,6 +70,7 @@ static const uint8_t *glyph(char letter)
     case '_': return underscore;
     default: return blank;
     }
+#endif
 }
 
 static void render_row(unsigned row, const char *text)
@@ -71,6 +83,14 @@ static void render_row(unsigned row, const char *text)
 
 static void render(const NavTrackingStatus *track, int16_t heading, bool heading_valid)
 {
+#ifdef BLOCK5_MAZE
+    (void)track;
+    (void)heading;
+    render_row(0, "BLOCK 5");
+    render_row(1, maze_status_name());
+    render_row(2, heading_valid ? "IMU READY" : "WAIT IMU");
+    render_row(3, "");
+#else
     char line[OLED_WIDTH / CELL_WIDTH + 1];
     snprintf(line, sizeof line, BLOCK4_NAV_MODE " %s", nav_follow_state_name(track->state));
     render_row(0, line);
@@ -90,6 +110,7 @@ static void render(const NavTrackingStatus *track, int16_t heading, bool heading
     else
         snprintf(line, sizeof line, "H:WAIT IMU");
     render_row(3, line);
+#endif
 }
 
 static bool write_block(unsigned page, unsigned column, const uint8_t *pixels)

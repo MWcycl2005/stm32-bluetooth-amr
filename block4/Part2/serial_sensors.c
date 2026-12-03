@@ -270,11 +270,17 @@ void lidar_receive(LidarSink sink, void (*publish)(void), void (*clear)(void))
             if (block.sequence != previous + 1u) {
                 ++lidar_stats.gaps;
                 lidar_scan_gap(&scan);
+#ifdef BLOCK5_MAZE
+                clear();
+#endif
             }
             previous = block.sequence;
             if (!copy_block(&block)) {
                 ++lidar_stats.gaps;
                 lidar_scan_gap(&scan);
+#ifdef BLOCK5_MAZE
+                clear();
+#endif
                 continue;
             }
             valid = scan.valid;
@@ -282,6 +288,9 @@ void lidar_receive(LidarSink sink, void (*publish)(void), void (*clear)(void))
             bad = scan.bad;
             begin = sensor_time_us();
             lidar_scan_feed(&scan, snapshot, HALF_BYTES, sink, &block.tick);
+#ifdef BLOCK5_MAZE
+            if (scan.bad != bad) clear();
+#endif
             elapsed = sensor_elapsed_us(begin);
             if (elapsed > lidar_stats.max_parse_us) lidar_stats.max_parse_us = elapsed;
             lidar_stats.bytes += HALF_BYTES;

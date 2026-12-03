@@ -31,6 +31,10 @@ void drive_pose_reset(DrivePose *pose, int16_t heading);
 void drive_pose_step(DrivePose *pose, int32_t e1, int32_t e2, int16_t heading);
 DriveDuty drive_follow(DriveControl *control, const DrivePose *pose, NavPoint point, bool cruise,
                        int32_t e1, int32_t e2, uint32_t elapsed_ms);
+#ifdef BLOCK5_MAZE
+DriveDuty drive_rotate(DriveControl *control, float error, int32_t e1, int32_t e2,
+                       uint32_t elapsed_ms);
+#endif
 void drive_hardware_init(void);
 void drive_outputs(DriveDuty duty);
 void drive_read_wheels(int32_t *e1, int32_t *e2);
